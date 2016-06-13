@@ -7,45 +7,36 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="350" Width="525" Loaded="Window_Loaded">
     <Window.Resources>
-        <CollectionViewSource x:Key="imagesViewSource" d:DesignSource="{d:DesignInstance {x:Type local:Images}, CreateList=True}"/>
-    </Window.Resources>
-    <Grid>
-        <StackPanel Height="66" Margin="10,0" VerticalAlignment="Top" Background="BlueViolet"/>
-        <StackPanel Margin="10,71,10,10" Background="Beige" DataContext="{StaticResource imagesViewSource}">
-            <ListView x:Name="imagesListView" Height="200" ItemsSource="{Binding}" Margin="83,0,14,0" SelectionMode="Single">
-                <ListView.ItemContainerStyle>
-                    <Style>
-                        <Setter Property="Control.HorizontalContentAlignment" Value="Stretch"/>
-                        <Setter Property="Control.VerticalContentAlignment" Value="Stretch"/>
-                    </Style>
-                </ListView.ItemContainerStyle>
-                <ListView.View>
-                    <GridView>
-                        <GridViewColumn x:Name="dIRECTORYColumn" Header="DIRECTORY" Width="80">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBox Margin="6,-1,-6,-1" Text="{Binding DIRECTORY, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}"/>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn x:Name="iDColumn" Header="ID" Width="80">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBox Margin="-6,-1" Text="{Binding ID, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}"/>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                        <GridViewColumn x:Name="mOSTRARColumn" Header="MOSTRAR" Width="80">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <CheckBox IsChecked="{Binding MOSTRAR, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" Margin="-6,-1"/>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                    </GridView>
-                </ListView.View>
-            </ListView>
-        </StackPanel>
+        <CollectionViewSource x:Key="ImagesViewSource" d:DesignSource="{d:DesignInstance {x:Type local:Images}, CreateList=True}"/>
 
+        <DataTemplate x:Key="ImageGalleryDataTemplate">
+            <Grid>
+                <Border BorderBrush="#FFFF9800" BorderThickness="1" Width="120" Height="120" Padding="1" Margin="1">
+                    <Image Source="{Binding DIRECTORY, IsAsync=True}" Stretch="Fill"  HorizontalAlignment="Center" MouseUp="UIElementOnMouseUp">
+                    </Image>
+                </Border>
+                <TextBlock Text="{Binding DIRECTORY, IsAsync=True}" Width="120" FontSize="7" FontWeight="Bold" Foreground="Gold" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Bottom"></TextBlock>
+            </Grid>
+        </DataTemplate>
+
+        <ItemsPanelTemplate x:Key="ImageGalleryItemsPanelTemplate">
+            <UniformGrid Columns="7" HorizontalAlignment="Center" VerticalAlignment="Stretch"/>
+        </ItemsPanelTemplate>
+    </Window.Resources>
+    <Grid x:Name="LayoutRoot">
+        <Canvas Height="23" VerticalAlignment="Top" >
+            <Button x:Name="buttonFiltrar" Content="Filtrar" Canvas.Left="244" Click="ButtonFiltrarOnClick"/>
+            <TextBox x:Name="textBoxFiltro" Height="20" TextWrapping="Wrap" Width="194" Canvas.Left="45"/>
+            <Button x:Name="buttonOcultar" Content="Ocultar!" Canvas.Left="283" Click="ButtonOcultarOnClick"/>
+            <TextBlock x:Name="textBlock" Canvas.Left="10" TextWrapping="Wrap" Text="Filtro:" Canvas.Top="2"/>
+        </Canvas>
+        <ListBox x:Name="LsImageGallery" ItemsSource="{Binding}" ItemTemplate="{DynamicResource ImageGalleryDataTemplate}" ItemsPanel="{DynamicResource ImageGalleryItemsPanelTemplate}" DataContext="{StaticResource ImagesViewSource}" Margin="0,28,0,0">
+            <ListBox.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="Black"/>
+                    <GradientStop Color="#FF1E2A2F" Offset="1"/>
+                </LinearGradientBrush>
+            </ListBox.Background>
+        </ListBox>
     </Grid>
 </Window>
